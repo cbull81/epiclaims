@@ -27,3 +27,6 @@ htmlcov/
 *.rif
 *.dua
 data/real/
+
+# Example outputs
+quickstart.png

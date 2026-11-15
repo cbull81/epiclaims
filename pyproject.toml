@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "epiclaims"
+version = "0.1.0.dev0"
+description = "Granular, disclosure-aware disease surveillance from health insurance claims (episodes, comorbidities, complications, ZIP-level stratification)."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Chris Bull" }]
+keywords = ["epidemiology", "surveillance", "claims", "medicare", "icd-10-cm", "elixhauser"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+dependencies = [
+    "pandas>=1.5",
+    "matplotlib>=3.6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/epiclaims"]
+# Only bundled reference data ships; never local working files.
+exclude = ["src/epiclaims/data/*.xlsx"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["src/epiclaims/data/*.xlsx", ".venv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
