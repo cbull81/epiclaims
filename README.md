@@ -29,7 +29,8 @@ granularity standard surveillance doesn't provide:
 pip install epiclaims
 ```
 
-Requires Python ≥ 3.10, `pandas`, and `matplotlib`. There is no command-line interface:
+Requires Python ≥ 3.10, `pandas`, and `matplotlib`. Model fitting is an optional extra:
+`pip install 'epiclaims[models]'`. There is no command-line interface:
 `epiclaims` is a library for notebooks and scripts.
 
 ## Quickstart (runs on synthetic data)
@@ -198,6 +199,78 @@ columns can be combined in `by`, and zero-count periods are filled in.
 
 **Rates are out of scope.** `epiclaims` returns counts. To get rates, bring your own
 enrollment denominator (e.g. person-time from the MBSF) and divide.
+
+## Model fitting (optional)
+
+```bash
+pip install 'epiclaims[models]'   # adds numpy, scipy, statsmodels
+```
+
+`epiclaims.models` fits forecasting and transmission models to the count series, and compares
+them out of sample. See [`examples/modeling.py`](examples/modeling.py).
+
+```python
+from epiclaims import models as em
+
+series = em.to_series(ec.case_time_series(cases), where={"state": "23"})  # one stratum
+
+baseline = em.seasonal_naive(series)                 # "same week last year" benchmark
+arima = em.fit_arima(series)                         # ARIMA errors + Fourier seasonality, AIC-selected
+start, end = em.season_window(2022)                  # MMWR week 40 -> week 20
+sir = em.fit_sir(series, population=N, infectious_period_days=...,  # both required
+                 start=start, end=end)
+sir.conf_int(); sir.summary(); sir.forecast(4)
+
+results, summary = em.compare_models(
+    series,
+    {"naive": em.seasonal_naive, "ARIMA": em.fit_arima,
+     "SIR": lambda train: em.fit_sir(train, N, ..., start=start)},
+    horizon=4, origins=series.loc["2022-11-20":"2023-02-26"].index,
+)
+ec.plot_forecast(series, arima.forecast(8), fitted=arima.fitted())
+```
+
+### ARIMA baseline
+
+`fit_arima` uses dynamic harmonic regression:
+- `K` Fourier sine/cosine pairs at the annual frequency, with ARIMA(p, d, q) errors, fit on the
+  `log1p` scale.
+- Seasonal ARIMA with a 52-week period is slow and unstable with only a few seasons of
+  data, and the true period (52.18 weeks) isn't a whole number. Fourier terms handle both.
+- The differencing order `d` comes from a KPSS test on the deseasonalized series. Then
+  `p`, `q` and `K` are chosen by AIC.
+- Forecasts are back-transformed **medians**, with prediction intervals.
+
+### SIR transmission model
+
+`fit_sir` fits a deterministic SIR model to **one epidemic wave** by maximum likelihood:
+- **Observation model:** `cases_t ~ NegBin(rho · N · new infections_t, k)`, where `rho` is the
+  ascertainment fraction, the share of infections that become a qualifying claim.
+- **Estimated:** `R0`, `rho`, the initial infectious fraction `i0`, and the dispersion `k`.
+  If the counts show no overdispersion, the fit falls back to the Poisson limit.
+- **Uncertainty:** Wald intervals come from the numerical Hessian. Predictive intervals
+  combine parameter uncertainty with observation noise.
+- **Required inputs, with no defaults:**
+  - the population `N`, which is a denominator you supply, like rates;
+  - the infectious period `1/γ`. Case counts identify only the growth rate, not `γ`
+    itself, so cite it from the literature.
+
+> ⚠️ **Interpretation.** Medicare beneficiaries are infected by, and infect, people outside
+> the claims population. So `R0` here summarizes the observed epidemic curve's shape; it is
+> not a population-wide basic reproduction number. `rho` is estimated conditional on the
+> fixed susceptible fraction (default 1), because the two are not separately identifiable.
+
+### Out-of-sample evaluation
+
+`backtest` and `compare_models` run rolling-origin evaluation. At each origin, every model is
+refit on data up to that week only, then scored on the next `horizon` weeks. Scores:
+- MAE and RMSE of the median forecast;
+- interval coverage;
+- interval width;
+- the Gneiting–Raftery interval score, a proper scoring rule.
+
+All models are scored on identical origins. For an honest comparison, choose model orders
+inside the forecaster (as `em.fit_arima` does by default), not once on the full series.
 
 ## Small-cell suppression is explicit and opt-in
 

@@ -113,3 +113,53 @@ def plot_prevalence(
 
 def _is_flag(s: pd.Series) -> bool:
     return pd.api.types.is_bool_dtype(s) or str(s.dtype) == "boolean"
+
+
+def plot_forecast(
+    series: pd.Series,
+    forecast: pd.DataFrame | None = None,
+    *,
+    fitted: pd.DataFrame | None = None,
+    ax: Axes | None = None,
+    label: str = "model",
+    title: str | None = None,
+) -> Axes:
+    """Observed counts with a model's fitted curve and/or forecast interval.
+
+    Parameters
+    ----------
+    series
+        Observed count series (``epiclaims.models.to_series``).
+    forecast
+        Output of a fitted model's ``forecast()`` (``period_start``,
+        ``median``, ``lower``, ``upper``).
+    fitted
+        Output of ``fitted()`` (``period_start`` plus ``expected`` or
+        ``fitted``, optionally ``lower``/``upper``).
+    """
+    if ax is None:
+        _, ax = plt.subplots(figsize=(9, 4))
+    ax.plot(series.index, series.to_numpy(), "o", ms=3, color="0.3", label="observed")
+    color = None
+    if fitted is not None:
+        col = "expected" if "expected" in fitted else "fitted"
+        (line,) = ax.plot(fitted["period_start"], fitted[col], label=f"{label} (fit)")
+        color = line.get_color()
+        if {"lower", "upper"} <= set(fitted.columns):
+            ax.fill_between(fitted["period_start"], fitted["lower"], fitted["upper"], color=color, alpha=0.15, lw=0)
+    if forecast is not None:
+        (line,) = ax.plot(forecast["period_start"], forecast["median"], "--", color=color, label=f"{label} (forecast)")
+        level = forecast["level"].iloc[0] if "level" in forecast else None
+        ax.fill_between(
+            forecast["period_start"], forecast["lower"], forecast["upper"], color=line.get_color(), alpha=0.25, lw=0,
+            label=f"{level:.0%} interval" if level is not None else "interval",
+        )
+    locator = mdates.AutoDateLocator()
+    ax.xaxis.set_major_locator(locator)
+    ax.xaxis.set_major_formatter(mdates.ConciseDateFormatter(locator))
+    ax.set_ylabel("Cases")
+    ax.legend(fontsize="small", frameon=False)
+    if title:
+        ax.set_title(title)
+    ax.spines[["top", "right"]].set_visible(False)
+    return ax

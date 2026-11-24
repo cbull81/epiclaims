@@ -29,7 +29,7 @@ from .complications import (
 from .definitions import CaseDefinition, ComorbidityDefinition, ComplicationDefinition
 from .episodes import build_episodes
 from .matcher import CodeMatcher
-from .plotting import plot_prevalence, plot_time_series
+from .plotting import plot_forecast, plot_prevalence, plot_time_series
 from .schema import (
     CanonicalData,
     SchemaError,
@@ -64,6 +64,7 @@ __all__ = [
     "flag_inpatient_escalation",
     "flag_mortality",
     "mmwr_week",
+    "plot_forecast",
     "plot_prevalence",
     "plot_time_series",
     "synthetic",
