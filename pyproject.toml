@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "epiclaims"
-version = "0.1.0.dev0"
+dynamic = ["version"]
 description = "Granular, disclosure-aware disease surveillance from health insurance claims (episodes, comorbidities, complications, ZIP-level stratification)."
 readme = "README.md"
 license = "MIT"
@@ -27,6 +27,12 @@ dependencies = [
     "matplotlib>=3.6",
 ]
 
+[project.urls]
+Homepage = "https://github.com/cbull81/epiclaims"
+Documentation = "https://cbull81.github.io/epiclaims/"
+Source = "https://github.com/cbull81/epiclaims"
+Issues = "https://github.com/cbull81/epiclaims/issues"
+
 [project.optional-dependencies]
 # Model fitting (epiclaims.models): ARIMA forecasting and backtesting.
 models = ["numpy>=1.23", "statsmodels>=0.14"]
@@ -34,13 +40,17 @@ models = ["numpy>=1.23", "statsmodels>=0.14"]
 docs = ["mkdocs-material>=9.5", "mkdocstrings[python]>=0.26"]
 dev = ["pytest>=7", "epiclaims[models]"]
 
+[tool.hatch.version]
+path = "src/epiclaims/__init__.py"
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/epiclaims"]
-# Only bundled reference data ships; never local working files.
-exclude = ["src/epiclaims/data/*.xlsx"]
+# Only the bundled Elixhauser mapping ships; never local working files.
+exclude = ["**/*.xlsx"]
 
 [tool.hatch.build.targets.sdist]
-exclude = ["src/epiclaims/data/*.xlsx", ".venv"]
+include = ["src/epiclaims", "tests", "examples", "README.md", "LICENSE", "pyproject.toml"]
+exclude = ["**/*.xlsx"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -2,6 +2,8 @@
 
 **Granular, disclosure-aware disease surveillance from health insurance claims.**
 
+📖 **Documentation:** <https://cbull81.github.io/epiclaims/>
+
 Claims data — including CMS Medicare Research Identifiable Files (RIFs) — already supports
 standard surveillance: case counts over time at state or county level. `epiclaims` adds the
 granularity standard surveillance doesn't provide:
@@ -56,7 +58,7 @@ ec.plot_prevalence(cases, prefix="comorb_elix_")
 public = ec.apply_cell_suppression(ts, threshold=11)   # only before external release
 ```
 
-See [`examples/quickstart.py`](examples/quickstart.py) for a full script that writes a figure.
+See [`examples/quickstart.py`](https://github.com/cbull81/epiclaims/blob/main/examples/quickstart.py) for a full script that writes a figure.
 
 ## Concepts
 
@@ -208,7 +210,7 @@ pip install 'epiclaims[models]'   # adds numpy, statsmodels
 
 `epiclaims.models` fits time-series forecasting models to the count series, and compares them
 out of sample. The models are purely statistical, so they apply to any disease regardless of
-how it spreads. See [`examples/modeling.py`](examples/modeling.py).
+how it spreads. See [`examples/modeling.py`](https://github.com/cbull81/epiclaims/blob/main/examples/modeling.py).
 
 ```python
 from epiclaims import models as em
@@ -391,7 +393,7 @@ folder = download_cms_synthetic_puf("data/synthetic_cms")   # ~52 MB, git-ignore
 data = read_cms_synthetic_puf(folder)                       # inpatient + outpatient + carrier
 ```
 
-See [`examples/cms_synthetic_puf.py`](examples/cms_synthetic_puf.py). How it differs from
+See [`examples/cms_synthetic_puf.py`](https://github.com/cbull81/epiclaims/blob/main/examples/cms_synthetic_puf.py). How it differs from
 real RIFs:
 - **Claim files.** FFS inpatient (not MedPAR), outpatient and carrier claims. A claim's
   line rows are collapsed into one claim, and carrier line diagnoses are added to it.

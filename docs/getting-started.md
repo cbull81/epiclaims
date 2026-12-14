@@ -73,6 +73,7 @@ See [Forecasting models](guide/modeling.md) for ARIMAX regressors and backtestin
 
 | Script | What it shows |
 |---|---|
+| `examples/demo.ipynb` | Notebook walkthrough of every feature, with outputs (the demo video follows it) |
 | `examples/quickstart.py` | The full pipeline on the built-in synthetic cohort |
 | `examples/modeling.py` | ARIMA forecasts and a seasonal-naive comparison for flu and COVID-19 |
 | `examples/cms_synthetic_puf.py` | End to end on the public CMS synthetic claims files (downloads ~52 MB) |

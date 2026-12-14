@@ -1,0 +1,74 @@
+name: publish
+
+# Push a tag to release:
+#   v0.1.0rc1  -> TestPyPI only (dry run)
+#   v0.1.0     -> TestPyPI, then PyPI
+# Uses PyPI trusted publishing (no API tokens). Configure a trusted publisher on
+# pypi.org and test.pypi.org for repo cbull81/epiclaims, workflow publish.yml,
+# environments "pypi" and "testpypi".
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  tests:
+    uses: ./.github/workflows/tests.yml
+
+  build:
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install build twine
+      - name: Check tag matches package version
+        run: |
+          pkg=$(python -c "import re;print(re.search(r'__version__ = \"(.+?)\"', open('src/epiclaims/__init__.py').read()).group(1))")
+          tag="${GITHUB_REF_NAME#v}"
+          echo "package $pkg, tag $tag"
+          test "$pkg" = "$tag"
+      - run: python -m build
+      - run: python -m twine check --strict dist/*
+      - name: Refuse to ship spreadsheets or data
+        run: |
+          ! (unzip -l dist/*.whl; tar tzf dist/*.tar.gz) | grep -iE '\.(xlsx|csv\.zip|zip|jar)$|synthetic_cms|synthea'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  testpypi:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: testpypi
+      url: https://test.pypi.org/p/epiclaims
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: https://test.pypi.org/legacy/
+
+  pypi:
+    needs: testpypi
+    if: ${{ !contains(github.ref_name, 'rc') && !contains(github.ref_name, 'a') && !contains(github.ref_name, 'b') }}
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/epiclaims
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
