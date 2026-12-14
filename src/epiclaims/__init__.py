@@ -40,7 +40,7 @@ from .schema import (
 from .suppression import apply_cell_suppression
 from .timeseries import case_time_series, mmwr_week
 
-__version__ = "0.1.0rc1"
+__version__ = "0.1.0"
 
 __all__ = [
     "CanonicalData",
