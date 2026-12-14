@@ -1,14 +1,17 @@
 """Model fitting for surveillance time series (optional extra).
 
-Install with ``pip install epiclaims[models]`` (adds numpy, scipy and
-statsmodels). The core package does not depend on these.
+Install with ``pip install epiclaims[models]`` (adds numpy and statsmodels).
+The core package does not depend on these.
 
-* :func:`fit_arima` – baseline forecaster: ARIMA errors plus Fourier seasonal
-  terms, with orders chosen by AIC.
+The models are purely statistical (time-series) models, so they apply to any
+disease regardless of how it spreads: respiratory, sexual, foodborne or other.
+
+* :func:`fit_arima` – ARIMA errors plus Fourier seasonal terms, orders chosen
+  by AIC, with optional outside predictors (ARIMAX, ``exog=``).
+* :mod:`~epiclaims.models.regressors` – builders for those predictors:
+  holiday weeks, day of week (daily series), and binned quantities such as
+  testing volume.
 * :func:`seasonal_naive` – a "same week last year" benchmark every model should beat.
-* :func:`fit_sir` – a mechanistic SIR transmission model fit by maximum
-  likelihood to one epidemic wave, with negative-binomial observation noise
-  and an ascertainment fraction.
 * :func:`backtest` / :func:`compare_models` – rolling-origin out-of-sample
   evaluation (MAE, RMSE, interval coverage, interval score).
 
@@ -20,7 +23,6 @@ suppressed output.
 from __future__ import annotations
 
 try:  # fail early with an install hint rather than deep inside a fit
-    import scipy  # noqa: F401
     import statsmodels  # noqa: F401
 except ImportError as exc:  # pragma: no cover
     raise ImportError(
@@ -30,19 +32,20 @@ except ImportError as exc:  # pragma: no cover
 from ._series import season_window, to_series
 from .baseline import ArimaFit, SeasonalNaiveFit, fit_arima, seasonal_naive
 from .evaluation import backtest, compare_models, summarize_backtest
-from .sir import SIRFit, fit_sir, simulate_sir
+from .regressors import HOLIDAYS, bin_regressor, day_of_week_regressors, holiday_regressors
 
 __all__ = [
+    "HOLIDAYS",
     "ArimaFit",
-    "SIRFit",
     "SeasonalNaiveFit",
     "backtest",
+    "bin_regressor",
+    "day_of_week_regressors",
     "compare_models",
     "fit_arima",
-    "fit_sir",
+    "holiday_regressors",
     "season_window",
     "seasonal_naive",
-    "simulate_sir",
     "summarize_backtest",
     "to_series",
 ]

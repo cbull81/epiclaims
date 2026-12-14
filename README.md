@@ -203,34 +203,31 @@ enrollment denominator (e.g. person-time from the MBSF) and divide.
 ## Model fitting (optional)
 
 ```bash
-pip install 'epiclaims[models]'   # adds numpy, scipy, statsmodels
+pip install 'epiclaims[models]'   # adds numpy, statsmodels
 ```
 
-`epiclaims.models` fits forecasting and transmission models to the count series, and compares
-them out of sample. See [`examples/modeling.py`](examples/modeling.py).
+`epiclaims.models` fits time-series forecasting models to the count series, and compares them
+out of sample. The models are purely statistical, so they apply to any disease regardless of
+how it spreads. See [`examples/modeling.py`](examples/modeling.py).
 
 ```python
 from epiclaims import models as em
 
 series = em.to_series(ec.case_time_series(cases), where={"state": "23"})  # one stratum
 
-baseline = em.seasonal_naive(series)                 # "same week last year" benchmark
-arima = em.fit_arima(series)                         # ARIMA errors + Fourier seasonality, AIC-selected
-start, end = em.season_window(2022)                  # MMWR week 40 -> week 20
-sir = em.fit_sir(series, population=N, infectious_period_days=...,  # both required
-                 start=start, end=end)
-sir.conf_int(); sir.summary(); sir.forecast(4)
+baseline = em.seasonal_naive(series)       # "same week last year" benchmark
+arima = em.fit_arima(series)               # ARIMA errors + Fourier seasonality, AIC-selected
+arima.forecast(8); arima.fitted(); arima.candidates
 
 results, summary = em.compare_models(
     series,
-    {"naive": em.seasonal_naive, "ARIMA": em.fit_arima,
-     "SIR": lambda train: em.fit_sir(train, N, ..., start=start)},
-    horizon=4, origins=series.loc["2022-11-20":"2023-02-26"].index,
+    {"naive": em.seasonal_naive, "ARIMA": em.fit_arima},
+    horizon=4, initial=len(series) - 52, step=2,
 )
 ec.plot_forecast(series, arima.forecast(8), fitted=arima.fitted())
 ```
 
-### ARIMA baseline
+### ARIMA with Fourier seasonality
 
 `fit_arima` uses dynamic harmonic regression:
 - `K` Fourier sine/cosine pairs at the annual frequency, with ARIMA(p, d, q) errors, fit on the
@@ -239,26 +236,39 @@ ec.plot_forecast(series, arima.forecast(8), fitted=arima.fitted())
   data, and the true period (52.18 weeks) isn't a whole number. Fourier terms handle both.
 - The differencing order `d` comes from a KPSS test on the deseasonalized series. Then
   `p`, `q` and `K` are chosen by AIC.
+- `K = 0` (no seasonality) is always a candidate, so diseases without a seasonal pattern
+  are not forced into one.
 - Forecasts are back-transformed **medians**, with prediction intervals.
 
-### SIR transmission model
+### ARIMAX: holidays, day of week, testing volume
 
-`fit_sir` fits a deterministic SIR model to **one epidemic wave** by maximum likelihood:
-- **Observation model:** `cases_t ~ NegBin(rho · N · new infections_t, k)`, where `rho` is the
-  ascertainment fraction, the share of infections that become a qualifying claim.
-- **Estimated:** `R0`, `rho`, the initial infectious fraction `i0`, and the dispersion `k`.
-  If the counts show no overdispersion, the fit falls back to the Poisson limit.
-- **Uncertainty:** Wald intervals come from the numerical Hessian. Predictive intervals
-  combine parameter uncertainty with observation noise.
-- **Required inputs, with no defaults:**
-  - the population `N`, which is a denominator you supply, like rates;
-  - the infectious period `1/γ`. Case counts identify only the growth rate, not `γ`
-    itself, so cite it from the literature.
+Pass `exog=` (a DataFrame indexed by `period_start`) to add regressors alongside the Fourier
+terms. Annual seasonality is already handled by `K`, and the builders cover the rest:
 
-> ⚠️ **Interpretation.** Medicare beneficiaries are infected by, and infect, people outside
-> the claims population. So `R0` here summarizes the observed epidemic curve's shape; it is
-> not a population-wide basic reproduction number. `rho` is estimated conditional on the
-> fixed susceptible fraction (default 1), because the two are not separately identifiable.
+```python
+H = em.holiday_regressors(series, steps_ahead=8)              # holiday_thanksgiving, _christmas, _new_years_day
+tests = em.bin_regressor(daily_test_counts, series, "tests")   # any dated quantity, binned like the series
+X = pd.concat([H, np.log1p(tests)], axis=1)
+
+fit = em.fit_arima(series, exog=X)
+fit.exog_effects()     # coef, CI, p-value, and % change in cases per unit of each regressor
+fit.forecast(8)        # uses the future rows of X; pass exog= to override
+```
+
+| Builder | Use | Notes |
+|---|---|---|
+| `holiday_regressors` | Weeks or days with fewer visits | Weekly and daily series only; at monthly resolution a holiday duplicates the month's seasonality. `HOLIDAYS` lists the available ones. |
+| `day_of_week_regressors` | Weekday/weekend reporting cycle | Daily series only; Monday is the reference. |
+| `bin_regressor` | Testing volume or any other dated covariate | `how="sum"` for volumes, `"mean"` for rates. |
+
+- On the `log1p` scale, a coefficient is approximately a log rate ratio. `pct_change` is
+  `100·(e^coef − 1)`. Log-transform volume regressors (as above) so that their coefficient is
+  an elasticity.
+- **Forecasting needs future values of every regressor.** Holidays and day of week are known
+  in advance. Testing volume is not: using observed future volume in a backtest is perfect
+  foresight and flatters the model, so forecast testing volume separately, or use lagged
+  volume.
+- Constant or collinear regressors over the fit window raise an error, as do missing rows.
 
 ### Out-of-sample evaluation
 
@@ -365,6 +375,38 @@ How it translates the files:
 
 Layouts live in `epiclaims/adapters/cms_rif_layouts.py`. Carrier claims are not supported
 yet.
+
+### CMS synthetic Medicare claims PUF
+
+CMS publishes a fully synthetic, public dataset (generated with Synthea) in CCW RIF column
+format: the [Synthetic Medicare Enrollment, Fee-for-Service Claims, and Prescription Drug
+Event PUF](https://data.cms.gov/collection/synthetic-medicare-enrollment-fee-for-service-claims-and-prescription-drug-event).
+It covers 8,671 beneficiaries with claims from 2015 to 2023, and needs no DUA. It is the
+realistic end-to-end test bed for epiclaims:
+
+```python
+from epiclaims.adapters import download_cms_synthetic_puf, read_cms_synthetic_puf
+
+folder = download_cms_synthetic_puf("data/synthetic_cms")   # ~52 MB, git-ignored
+data = read_cms_synthetic_puf(folder)                       # inpatient + outpatient + carrier
+```
+
+See [`examples/cms_synthetic_puf.py`](examples/cms_synthetic_puf.py). How it differs from
+real RIFs:
+- **Claim files.** FFS inpatient (not MedPAR), outpatient and carrier claims. A claim's
+  line rows are collapsed into one claim, and carrier line diagnoses are added to it.
+- **ICD-10 throughout,** so the 1 October 2015 cutoff is off by default
+  (`icd10_cutoff=True` applies it).
+- **Geography** comes from the beneficiary file for the claim's year. `COUNTY_CD` holds the
+  full SSA state+county code, normalized to `"<state>-<county>"`. About 0.1% of rows have a
+  county from another state; their county is set to missing, with a warning.
+- **No deaths.** The PUF contains only beneficiaries alive at the end of the simulation, so
+  `outcomes` is `None` and `compl_death` is `NA`.
+- **COVID-19 only.** There are no influenza, chlamydia or salmonellosis claims. U07.1 appears
+  on some claims before April 2020, when the code took effect; these are code-mapping
+  artifacts, so restrict COVID analyses to `case_anchor_date >= "2020-04-01"`.
+- Weekly counts are small (at most 9 cases per week). CMS warns the data have "very limited
+  inferential research value".
 
 ## Limitations (out of scope for v1)
 

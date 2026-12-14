@@ -11,6 +11,15 @@ works with two to three seasons of data.
 Counts are modeled on the ``log1p`` scale by default, which stabilizes variance
 for counts that grow with incidence. Back-transformed forecasts are **medians**
 (quantiles survive monotone transforms; means do not).
+
+ARIMAX: pass ``exog=`` (a DataFrame indexed by ``period_start``, see
+:mod:`epiclaims.models.regressors`) to add outside predictors such as holiday
+weeks or testing volume. They enter every candidate model (only ``p``, ``d``,
+``q`` and ``K`` are selected), with ARIMA errors. On the ``log1p`` scale a
+coefficient ``b`` means a regressor change of one unit multiplies
+``(cases + 1)`` by ``exp(b)``; :meth:`ArimaFit.exog_effects` reports this as a
+percent change. For volumes such as testing counts, pass ``log1p`` of the
+volume so the effect reads as an elasticity.
 """
 
 from __future__ import annotations
@@ -90,6 +99,9 @@ class ArimaFit:
         ARIMA ``(p, d, q)``.
     K
         Number of Fourier harmonic pairs (0 = no seasonal terms).
+    exog
+        The exogenous regressors supplied at fit time (all rows, including any
+        beyond the training series, which ``forecast`` uses automatically).
     aic
         Akaike information criterion of the chosen model (transformed scale).
     candidates
@@ -103,6 +115,11 @@ class ArimaFit:
     result: object = field(repr=False)
     aic: float = float("nan")
     candidates: pd.DataFrame | None = field(default=None, repr=False)
+    exog: pd.DataFrame | None = field(default=None, repr=False)
+
+    @property
+    def exog_names(self) -> list[str]:
+        return [] if self.exog is None else list(self.exog.columns)
 
     @property
     def period(self) -> float:
@@ -118,11 +135,21 @@ class ArimaFit:
             {"period_start": self.series.index, "observed": self.series.to_numpy(), "fitted": np.clip(pred, 0, None)}
         )
 
-    def forecast(self, steps: int, level: float = 0.9) -> pd.DataFrame:
-        """Median forecast with a ``level`` prediction interval, count scale."""
+    def forecast(self, steps: int, level: float = 0.9, exog: pd.DataFrame | None = None) -> pd.DataFrame:
+        """Median forecast with a ``level`` prediction interval, count scale.
+
+        With regressors, future values are taken from ``exog`` if given, else
+        from the rows of the fit-time ``exog`` beyond the training series. A
+        missing future value is an error, never silently filled.
+        """
         n = len(self.series)
-        exog = _fourier(np.arange(n, n + steps), self.period, self.K) if self.K else None
-        fc = self.result.get_forecast(steps=steps, exog=exog)
+        idx = future_index(self.series.index, self.series.attrs["freq"], steps)
+        parts = [_fourier(np.arange(n, n + steps), self.period, self.K)]
+        if self.exog_names:
+            source = exog if exog is not None else self.exog
+            parts.append(_align_exog(source[self.exog_names], idx, "future exog"))
+        X = np.column_stack(parts)
+        fc = self.result.get_forecast(steps=steps, exog=X if X.shape[1] else None)
         ci = np.asarray(fc.conf_int(alpha=1 - level))
         mean = np.asarray(fc.predicted_mean)
         return _forecast_frame(
@@ -136,6 +163,35 @@ class ArimaFit:
     def summary(self):
         return self.result.summary()
 
+    def exog_effects(self, level: float = 0.95) -> pd.DataFrame:
+        """Estimated regressor effects with confidence intervals.
+
+        ``pct_change`` is the multiplicative effect of a one-unit increase,
+        ``100 * (exp(coef) - 1)``, on ``cases + 1`` (``log1p`` transform only).
+        """
+        if not self.exog_names:
+            raise ValueError("model has no exogenous regressors")
+        start = 2 * self.K
+        names = self.result.model.exog_names[start : start + len(self.exog_names)]
+        params = pd.Series(np.asarray(self.result.params), index=self.result.model.param_names)
+        bse = pd.Series(np.asarray(self.result.bse), index=self.result.model.param_names)
+        pvals = pd.Series(np.asarray(self.result.pvalues), index=self.result.model.param_names)
+        ci = pd.DataFrame(np.asarray(self.result.conf_int(alpha=1 - level)), index=self.result.model.param_names)
+        out = pd.DataFrame(
+            {
+                "coef": params[names].to_numpy(),
+                "se": bse[names].to_numpy(),
+                "lower": ci.loc[names, 0].to_numpy(),
+                "upper": ci.loc[names, 1].to_numpy(),
+                "p_value": pvals[names].to_numpy(),
+            },
+            index=pd.Index(self.exog_names, name="regressor"),
+        )
+        if self.transform == "log1p":
+            for c in ("coef", "lower", "upper"):
+                out[f"pct_change{'' if c == 'coef' else '_' + c}"] = 100 * np.expm1(out[c])
+        return out
+
 
 def fit_arima(
     series: pd.Series,
@@ -147,8 +203,10 @@ def fit_arima(
     max_d: int = 1,
     max_q: int = 2,
     max_K: int = 3,
+    exog: pd.DataFrame | None = None,
 ) -> ArimaFit:
-    """Fit ARIMA errors plus ``K`` Fourier harmonic pairs to a count series.
+    """Fit ARIMA errors plus ``K`` Fourier harmonic pairs (and optional
+    exogenous regressors) to a count series.
 
     If ``order`` and/or ``K`` are None, they are chosen by AIC over the grid
     ``p <= max_p``, ``d <= max_d``, ``q <= max_q``, ``K <= max_K``. AIC compares
@@ -163,6 +221,10 @@ def fit_arima(
         Regular count series from :func:`epiclaims.models.to_series`.
     transform
         ``"log1p"`` (default) or ``"none"``.
+    exog
+        Optional regressors (ARIMAX), a DataFrame indexed by ``period_start``
+        covering every bin of ``series``. Extra rows after the series are kept
+        and used by :meth:`ArimaFit.forecast`.
     """
     from statsmodels.tools.sm_exceptions import ConvergenceWarning
     from statsmodels.tsa.statespace.sarimax import SARIMAX
@@ -175,11 +237,15 @@ def fit_arima(
     z = np.log1p(y) if transform == "log1p" else y
     period = SEASONAL_PERIOD[series.attrs["freq"]]
     t = np.arange(len(z))
+    X_user = _align_exog(exog, series.index, "exog") if exog is not None else np.empty((len(z), 0))
+    if exog is not None and X_user.shape[1] and np.linalg.matrix_rank(X_user) < X_user.shape[1]:
+        raise ValueError("exog columns are collinear (or constant) over the fit window")
 
     if order is not None:
         d_values = [order[1]]
     else:
-        d_values = [_choose_d(z, max_d, _fourier(t, period, max(K or 0, max_K)) if len(z) >= period else None)]
+        seasonal = _fourier(t, period, max(K or 0, max_K)) if len(z) >= period else np.empty((len(z), 0))
+        d_values = [_choose_d(z, max_d, np.column_stack([seasonal, X_user]))]
     Ks = [K] if K is not None else list(range(0, max_K + 1))
     if max(Ks) > 0 and len(z) < period:
         warnings.warn("less than one seasonal period of data; Fourier terms are poorly identified")
@@ -187,13 +253,14 @@ def fit_arima(
 
     rows, best = [], None
     for d, k, (p, q) in itertools.product(d_values, Ks, pqs):
-        exog = _fourier(t, period, k) if k else None
+        X = np.column_stack([_fourier(t, period, k), X_user])
+        exog_k = X if X.shape[1] else None
         trend = "c" if d == 0 else "n"
         with warnings.catch_warnings():
             warnings.simplefilter("ignore", ConvergenceWarning)
             warnings.simplefilter("ignore", UserWarning)
             try:
-                res = SARIMAX(z, exog=exog, order=(p, d, q), trend=trend).fit(disp=False)
+                res = SARIMAX(z, exog=exog_k, order=(p, d, q), trend=trend).fit(disp=False)
             except (np.linalg.LinAlgError, ValueError):
                 continue
         rows.append({"p": p, "d": d, "q": q, "K": k, "aic": res.aic})
@@ -205,7 +272,24 @@ def fit_arima(
     return ArimaFit(
         series=series, order=chosen, K=k, transform=transform, result=res, aic=aic,
         candidates=pd.DataFrame(rows).sort_values("aic").reset_index(drop=True),
+        exog=None if exog is None else exog.copy(),
     )
+
+
+def _align_exog(exog: pd.DataFrame, index: pd.DatetimeIndex, what: str) -> np.ndarray:
+    """Rows of ``exog`` for exactly ``index``; error on missing rows or values."""
+    if not isinstance(exog, pd.DataFrame):
+        raise TypeError(f"{what} must be a DataFrame indexed by period_start")
+    missing = index.difference(pd.DatetimeIndex(exog.index))
+    if len(missing):
+        raise ValueError(
+            f"{what} has no rows for {len(missing)} period(s), e.g. {missing[0].date()}; "
+            "supply regressor values for every fitted and forecast period"
+        )
+    X = exog.loc[index]
+    if X.isna().any().any():
+        raise ValueError(f"{what} has missing values in the required periods")
+    return X.to_numpy(dtype=float)
 
 
 def _choose_d(z: np.ndarray, max_d: int, seasonal: np.ndarray | None) -> int:

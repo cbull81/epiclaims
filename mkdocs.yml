@@ -1,0 +1,71 @@
+site_name: epiclaims
+site_description: Granular, disclosure-aware disease surveillance from health insurance claims
+repo_url: https://github.com/cbull81/epiclaims
+repo_name: cbull81/epiclaims
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - content.code.copy
+    - search.highlight
+  palette:
+    - scheme: default
+      primary: indigo
+      toggle: {icon: material/brightness-7, name: Switch to dark mode}
+    - scheme: slate
+      primary: indigo
+      toggle: {icon: material/brightness-4, name: Switch to light mode}
+
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+  - Concepts: concepts.md
+  - User guide:
+      - Disease definitions: guide/diseases.md
+      - Comorbidities: guide/comorbidities.md
+      - Complications: guide/complications.md
+      - Time series and suppression: guide/time-series.md
+      - Forecasting models: guide/modeling.md
+  - Data:
+      - Adapters and CMS RIFs: data/adapters.md
+      - Demo datasets: data/demo-datasets.md
+      - Data safety: data/safety.md
+  - API reference:
+      - Core: reference/core.md
+      - Models: reference/models.md
+      - Adapters: reference/adapters.md
+  - Limitations and roadmap: limitations.md
+  - Development: development.md
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            docstring_style: numpy
+            show_source: false
+            show_root_heading: true
+            show_root_full_path: false
+            members_order: source
+            separate_signature: true
+            show_signature_annotations: true
+            filters: ["!^_"]
+            heading_level: 3
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - tables
+  - toc:
+      permalink: true

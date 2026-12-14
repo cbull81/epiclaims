@@ -31,7 +31,7 @@ import pandas as pd
 #: A forecaster takes a training series and returns an object whose
 #: ``forecast(steps, level)`` returns ``period_start``, ``median``, ``lower``
 #: and ``upper`` columns (e.g. ``fit_arima``, ``seasonal_naive``, or a lambda
-#: wrapping ``fit_sir`` with its required arguments).
+#: wrapping ``fit_arima`` with fixed settings).
 Forecaster = Callable[[pd.Series], object]
 
 

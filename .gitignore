@@ -29,5 +29,15 @@ htmlcov/
 data/real/
 
 # Example outputs
-quickstart.png
-modeling.png
+/quickstart.png
+/modeling.png
+
+# Public CMS synthetic PUF (large; download with the script in the README)
+data/synthetic_cms/
+/synthetic_puf.png
+
+# Synthea simulator jar and output (regenerable, large)
+data/synthea/
+
+# Built documentation site
+site/

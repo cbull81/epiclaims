@@ -28,8 +28,10 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# Model fitting (epiclaims.models): ARIMA baseline, SIR, backtesting.
-models = ["numpy>=1.23", "scipy>=1.10", "statsmodels>=0.14"]
+# Model fitting (epiclaims.models): ARIMA forecasting and backtesting.
+models = ["numpy>=1.23", "statsmodels>=0.14"]
+# Documentation site (mkdocs serve / mkdocs build).
+docs = ["mkdocs-material>=9.5", "mkdocstrings[python]>=0.26"]
 dev = ["pytest>=7", "epiclaims[models]"]
 
 [tool.hatch.build.targets.wheel]
