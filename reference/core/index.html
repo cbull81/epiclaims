@@ -1,0 +1,3558 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Granular, disclosure-aware disease surveillance from health insurance claims">
+      
+      
+      
+      
+        <link rel="prev" href="../../data/safety/">
+      
+      
+        <link rel="next" href="../models/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Core - epiclaims</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#core-api" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="epiclaims" class="md-header__button md-logo" aria-label="epiclaims" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            epiclaims
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Core
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/cbull81/epiclaims" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    cbull81/epiclaims
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="epiclaims" class="md-nav__button md-logo" aria-label="epiclaims" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    epiclaims
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/cbull81/epiclaims" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    cbull81/epiclaims
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/diseases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Disease definitions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/comorbidities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comorbidities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/complications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Complications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/time-series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time series and suppression
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/modeling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Forecasting models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../data/adapters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adapters and CMS RIFs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../data/demo-datasets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Demo datasets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../data/safety/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data safety
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#data-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data model
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Data model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.schema.CanonicalData" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CanonicalData
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.schema.SchemaError" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SchemaError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.schema.validate_claims" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        validate_claims
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#definitions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Definitions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Definitions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.matcher.CodeMatcher" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CodeMatcher
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="CodeMatcher">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.matcher.CodeMatcher.match_codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        match_codes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.matcher.CodeMatcher.match" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        match
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.definitions.CaseDefinition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CaseDefinition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.definitions.ComorbidityDefinition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ComorbidityDefinition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.definitions.ComplicationDefinition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ComplicationDefinition
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#built-in-diseases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Built-in diseases
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#episodes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Episodes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Episodes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.episodes.build_episodes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        build_episodes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comorbidities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comorbidities
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Comorbidities">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.comorbidities.add_comorbidities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        add_comorbidities
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.comorbidities.flag_comorbidities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        flag_comorbidities
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.comorbidities.flag_elixhauser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        flag_elixhauser
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.comorbidities.flag_chronic_conditions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        flag_chronic_conditions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.comorbidities.elixhauser_definitions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        elixhauser_definitions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#complications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complications
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Complications">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.complications.add_complications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        add_complications
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.complications.flag_code_complications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        flag_code_complications
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.complications.flag_inpatient_escalation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        flag_inpatient_escalation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.complications.flag_mortality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        flag_mortality
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-series-and-suppression" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time series and suppression
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Time series and suppression">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.timeseries.case_time_series" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        case_time_series
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.timeseries.mmwr_week" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        mmwr_week
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.suppression.apply_cell_suppression" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        apply_cell_suppression
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#plotting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plotting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Plotting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.plotting.plot_time_series" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        plot_time_series
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.plotting.plot_prevalence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        plot_prevalence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.plotting.plot_forecast" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        plot_forecast
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#synthetic-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Synthetic data
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Synthetic data">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.synthetic.generate_synthetic_data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        generate_synthetic_data
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adapters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adapters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../limitations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Limitations and roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#data-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data model
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Data model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.schema.CanonicalData" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CanonicalData
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.schema.SchemaError" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SchemaError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.schema.validate_claims" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        validate_claims
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#definitions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Definitions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Definitions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.matcher.CodeMatcher" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CodeMatcher
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="CodeMatcher">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.matcher.CodeMatcher.match_codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        match_codes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.matcher.CodeMatcher.match" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        match
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.definitions.CaseDefinition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CaseDefinition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.definitions.ComorbidityDefinition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ComorbidityDefinition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.definitions.ComplicationDefinition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ComplicationDefinition
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#built-in-diseases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Built-in diseases
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#episodes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Episodes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Episodes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.episodes.build_episodes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        build_episodes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comorbidities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comorbidities
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Comorbidities">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.comorbidities.add_comorbidities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        add_comorbidities
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.comorbidities.flag_comorbidities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        flag_comorbidities
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.comorbidities.flag_elixhauser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        flag_elixhauser
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.comorbidities.flag_chronic_conditions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        flag_chronic_conditions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.comorbidities.elixhauser_definitions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        elixhauser_definitions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#complications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complications
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Complications">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.complications.add_complications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        add_complications
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.complications.flag_code_complications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        flag_code_complications
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.complications.flag_inpatient_escalation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        flag_inpatient_escalation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.complications.flag_mortality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        flag_mortality
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-series-and-suppression" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time series and suppression
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Time series and suppression">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.timeseries.case_time_series" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        case_time_series
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.timeseries.mmwr_week" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        mmwr_week
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.suppression.apply_cell_suppression" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        apply_cell_suppression
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#plotting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plotting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Plotting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.plotting.plot_time_series" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        plot_time_series
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.plotting.plot_prevalence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        plot_prevalence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.plotting.plot_forecast" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        plot_forecast
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#synthetic-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Synthetic data
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Synthetic data">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#epiclaims.synthetic.generate_synthetic_data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        generate_synthetic_data
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="core-api">Core API<a class="headerlink" href="#core-api" title="Permanent link">&para;</a></h1>
+<p>Everything on this page is available from the top-level package (<code>import epiclaims as ec</code>).</p>
+<h2 id="data-model">Data model<a class="headerlink" href="#data-model" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="epiclaims.schema.CanonicalData" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">CanonicalData</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#epiclaims.schema.CanonicalData" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>The three canonical tables, as produced by an adapter.</p>
+<p><code>chronic_conditions</code> and <code>outcomes</code> are optional; <code>None</code> means the
+source did not supply them, and downstream steps degrade gracefully.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="epiclaims.schema.SchemaError" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">SchemaError</span>
+
+
+<a href="#epiclaims.schema.SchemaError" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="ValueError">ValueError</span></code></p>
+
+
+
+        <p>Raised when a table does not conform to the canonical schema.</p>
+
+
+
+
+
+
+
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="epiclaims.schema.validate_claims" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">validate_claims</span>
+
+
+<a href="#epiclaims.schema.validate_claims" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">validate_claims</span><span class="p">(</span><span class="n">claims</span><span class="p">:</span> <span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Validate and coerce a canonical claims table. Returns a copy.</p>
+<p>Dates are coerced to <code>datetime64</code>; <code>diag_codes</code> must hold list-likes
+(<code>None</code>/NaN is treated as an empty list).</p>
+
+
+    </div>
+
+</div><h2 id="definitions">Definitions<a class="headerlink" href="#definitions" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="epiclaims.matcher.CodeMatcher" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">CodeMatcher</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#epiclaims.matcher.CodeMatcher" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>Which claims count as evidence for a code set.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>code_prefixes</code>
+            </td>
+            <td>
+                  <code><span title="typing.Sequence">Sequence</span>[<span title="str">str</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>ICD-10-CM code prefixes, e.g. <code>["J09", "J10", "J11"]</code>. A full code is
+a valid prefix of itself, so exact-code lists work too. Dotted or
+undotted forms are both accepted.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>claim_types</code>
+            </td>
+            <td>
+                  <code><span title="typing.Sequence">Sequence</span>[<span title="str">str</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Restrict matches to these <code>claim_type</code> values. <code>None</code> = any type.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>diagnosis_position</code>
+            </td>
+            <td>
+                  <code><span title="epiclaims.matcher.DiagnosisPosition">DiagnosisPosition</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>"any"</code> (default) matches a code in any diagnosis position;
+<code>"primary"</code> matches only position 0.</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;any&#39;</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="epiclaims.matcher.CodeMatcher.match_codes" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">match_codes</span>
+
+
+<a href="#epiclaims.matcher.CodeMatcher.match_codes" class="headerlink" title="Permanent link">&para;</a></h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">match_codes</span><span class="p">(</span><span class="n">codes</span><span class="p">:</span> <span class="n">Series</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Boolean mask: which normalized codes start with any prefix.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="epiclaims.matcher.CodeMatcher.match" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">match</span>
+
+
+<a href="#epiclaims.matcher.CodeMatcher.match" class="headerlink" title="Permanent link">&para;</a></h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">match</span><span class="p">(</span><span class="n">claims</span><span class="p">:</span> <span class="n">DataFrame</span><span class="p">,</span> <span class="n">diagnoses</span><span class="p">:</span> <span class="n">DataFrame</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Boolean Series aligned to <code>claims.index</code>: does each claim match?</p>
+<p><code>diagnoses</code> may be passed (output of :func:<code>explode_diagnoses</code>) to
+avoid re-exploding when matching many code sets against one table.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="epiclaims.definitions.CaseDefinition" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">CaseDefinition</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#epiclaims.definitions.CaseDefinition" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>Which claims qualify as evidence of a disease, and how they group into cases.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>name</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Short identifier, e.g. <code>"influenza"</code>.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>matcher</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="CodeMatcher
+
+
+  
+      dataclass
+   (epiclaims.matcher.CodeMatcher)" href="#epiclaims.matcher.CodeMatcher">CodeMatcher</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The :class:<code>CodeMatcher</code> selecting qualifying claims.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>reinfection_window_days</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Days after the anchor date during which further qualifying claims are
+folded into the <em>same</em> case. A qualifying claim beyond the window opens
+a new, separate case. <strong>Required, with no default</strong>: the right value is
+an epidemiological judgment (for diseases with lasting immunity it
+approximates the non-reinfection period; for diseases without it, how
+long one treatment episode's claims trail the index encounter). See the
+CDC NNDSS / CSTE case definitions for each condition's new-case rule.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>source</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Citation for where the code set and window come from.</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;&#39;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>description</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Free-text notes.</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;&#39;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>needs_review</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If set, a parameter of this definition is an unverified placeholder;
+:func:<code>epiclaims.build_episodes</code> emits this text as a <code>UserWarning</code>
+every time the definition is used.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="epiclaims.definitions.ComorbidityDefinition" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">ComorbidityDefinition</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#epiclaims.definitions.ComorbidityDefinition" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>A pre-existing condition: matching claim in the <code>lookback_days</code>
+strictly <strong>before</strong> the case anchor date, i.e. in
+<code>[anchor - lookback_days, anchor)</code>.</p>
+<p>The anchor date itself is excluded so that conditions coded at the index
+encounter (which may be manifestations of the case) are not counted as
+pre-existing.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="epiclaims.definitions.ComplicationDefinition" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">ComplicationDefinition</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#epiclaims.definitions.ComplicationDefinition" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>A code-based complication: matching claim in the <code>followup_days</code>
+<strong>after</strong> the case anchor date, i.e. in <code>(anchor, anchor + followup_days]</code>.</p>
+<p>The anchor date is excluded by default (a code on the index encounter
+describes the presentation, not something arising from the case); set
+<code>include_anchor_date=True</code> to count it.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="built-in-diseases">Built-in diseases<a class="headerlink" href="#built-in-diseases" title="Permanent link">&para;</a></h2>
+<p><code>ec.diseases.COVID19</code>, <code>CHLAMYDIA</code>, <code>SALMONELLOSIS</code> and <code>INFLUENZA</code> are <code>CaseDefinition</code>
+instances. Their codes, windows and sources are documented in
+<a href="../../guide/diseases/">Disease definitions</a>.</p>
+<h2 id="episodes">Episodes<a class="headerlink" href="#episodes" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="epiclaims.episodes.build_episodes" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">build_episodes</span>
+
+
+<a href="#epiclaims.episodes.build_episodes" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">build_episodes</span><span class="p">(</span><span class="n">claims</span><span class="p">:</span> <span class="n">DataFrame</span><span class="p">,</span> <span class="n">case_definition</span><span class="p">:</span> <span class="n">CaseDefinition</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Build one row per case from a canonical claims table.</p>
+<p>Algorithm (per beneficiary): qualifying claims are sorted by
+<code>service_date</code>; the earliest opens an episode and its <code>service_date</code>
+(the admission date, for inpatient claims) is the <strong>anchor date</strong>. Every
+later qualifying claim within <code>reinfection_window_days</code> of the anchor
+joins that episode. The first qualifying claim <em>beyond</em> the window opens a
+new, separate case with a new anchor date — reinfections are never merged.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>claims</code>
+            </td>
+            <td>
+                  <code><span title="pandas.DataFrame">DataFrame</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Canonical claims table (see :mod:<code>epiclaims.schema</code>).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>case_definition</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="CaseDefinition
+
+
+  
+      dataclass
+   (epiclaims.definitions.CaseDefinition)" href="#epiclaims.definitions.CaseDefinition">CaseDefinition</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A :class:<code>~epiclaims.definitions.CaseDefinition</code>, e.g. one of
+:data:<code>epiclaims.diseases.BUILTIN_DISEASES</code>.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code>DataFrame</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>One row per case with columns :data:<code>CASE_COLUMNS</code>:</p>
+<ul>
+<li><code>case_anchor_date</code> – the case's date for all time-series purposes</li>
+<li><code>anchor_claim_id</code> / <code>anchor_claim_type</code> – the claim that opened
+  the case (if several qualifying claims share the anchor date, an
+  inpatient claim is preferred)</li>
+<li><code>anchored_inpatient</code> – any qualifying claim on the anchor date is
+  inpatient</li>
+<li><code>claim_ids</code> – all qualifying claims in the episode, for audit and
+  downstream lookups</li>
+<li><code>state</code> / <code>county</code> / <code>zip</code> – geography of the anchor claim</li>
+</ul>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div><h2 id="comorbidities">Comorbidities<a class="headerlink" href="#comorbidities" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="epiclaims.comorbidities.add_comorbidities" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">add_comorbidities</span>
+
+
+<a href="#epiclaims.comorbidities.add_comorbidities" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">add_comorbidities</span><span class="p">(</span><span class="n">cases</span><span class="p">:</span> <span class="n">DataFrame</span><span class="p">,</span> <span class="n">claims</span><span class="p">:</span> <span class="n">DataFrame</span><span class="p">,</span> <span class="n">chronic_conditions</span><span class="p">:</span> <span class="n">DataFrame</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">lookback_days</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">DEFAULT_LOOKBACK_DAYS</span><span class="p">,</span> <span class="n">chronic_condition_periods</span><span class="p">:</span> <span class="n">ConditionPeriods</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Add comorbidity flags, preferring pre-computed chronic conditions.</p>
+<p>If <code>chronic_conditions</code> is supplied (e.g. a CMS CCW table), its flags are
+used (:func:<code>flag_chronic_conditions</code>, with <code>chronic_condition_periods</code>
+for versioned sources). Otherwise Elixhauser is derived
+from claims (:func:<code>flag_elixhauser</code>). The fallback is automatic, not an
+error: CCW access is not guaranteed for every user. The source used is
+recorded in <code>DataFrame.attrs["comorbidity_source"]</code>.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="epiclaims.comorbidities.flag_comorbidities" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">flag_comorbidities</span>
+
+
+<a href="#epiclaims.comorbidities.flag_comorbidities" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">flag_comorbidities</span><span class="p">(</span><span class="n">cases</span><span class="p">:</span> <span class="n">DataFrame</span><span class="p">,</span> <span class="n">claims</span><span class="p">:</span> <span class="n">DataFrame</span><span class="p">,</span> <span class="n">definitions</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">ComorbidityDefinition</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Add one boolean <code>comorb_&lt;name&gt;</code> column per definition.</p>
+<p>A case is flagged when the same beneficiary has a matching claim in
+<code>[anchor - lookback_days, anchor)</code> — strictly before the anchor date.
+Returns a copy of <code>cases</code>.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="epiclaims.comorbidities.flag_elixhauser" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">flag_elixhauser</span>
+
+
+<a href="#epiclaims.comorbidities.flag_elixhauser" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">flag_elixhauser</span><span class="p">(</span><span class="n">cases</span><span class="p">:</span> <span class="n">DataFrame</span><span class="p">,</span> <span class="n">claims</span><span class="p">:</span> <span class="n">DataFrame</span><span class="p">,</span> <span class="n">lookback_days</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">DEFAULT_LOOKBACK_DAYS</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Add AHRQ Elixhauser flags (<code>comorb_elix_&lt;measure&gt;</code>) derived from
+claims, with AHRQ exclusion hierarchies applied, plus
+<code>comorb_elix_count</code> (number of measures flagged). Returns a copy.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="epiclaims.comorbidities.flag_chronic_conditions" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">flag_chronic_conditions</span>
+
+
+<a href="#epiclaims.comorbidities.flag_chronic_conditions" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">flag_chronic_conditions</span><span class="p">(</span><span class="n">cases</span><span class="p">:</span> <span class="n">DataFrame</span><span class="p">,</span> <span class="n">chronic_conditions</span><span class="p">:</span> <span class="n">DataFrame</span><span class="p">,</span> <span class="n">columns</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">prefix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'ccw_'</span><span class="p">,</span> <span class="n">periods</span><span class="p">:</span> <span class="n">ConditionPeriods</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Pass pre-computed chronic-condition flags (e.g. CMS CCW) through to cases.</p>
+<p>Without <code>periods</code>, each condition column becomes <code>comorb_&lt;prefix&gt;&lt;column&gt;</code>:</p>
+<ul>
+<li><strong>date</strong> columns (first date the condition was known present) are
+  flagged only if that date is <strong>strictly before</strong> the case anchor date,
+  preserving comorbidity time direction;</li>
+<li><strong>boolean</strong> or 0/1 columns are passed through as-is. The caller must make
+  sure a beneficiary-level flag is not measured after the case. Numeric
+  columns with any other values (such as the CCW 0-3 end-of-year codes)
+  are rejected, because treating them as booleans would be wrong;</li>
+<li>beneficiaries absent from the table get <code>False</code>.</li>
+</ul>
+<p><code>periods</code> handles versioned sources, where the column to use depends on
+when the case happened (e.g. CCW 27-condition before 2017, 30-condition
+from 2017). It maps each output condition to
+<code>[(source_column, period_start, period_end), ...]</code>. Each case reads the
+source column whose period contains its anchor date. If no period applies,
+the flag is <code>NA</code> (the condition was not measured in that era), not
+<code>False</code>. Output columns are <code>comorb_&lt;prefix&gt;&lt;condition&gt;</code>, nullable
+boolean.</p>
+<p>Returns a copy of <code>cases</code>.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="epiclaims.comorbidities.elixhauser_definitions" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">elixhauser_definitions</span>
+
+
+<a href="#epiclaims.comorbidities.elixhauser_definitions" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">elixhauser_definitions</span><span class="p">(</span><span class="n">lookback_days</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">DEFAULT_LOOKBACK_DAYS</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">ComorbidityDefinition</span><span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>One :class:<code>ComorbidityDefinition</code> per AHRQ Elixhauser measure, keyed
+<code>"elix_&lt;measure&gt;"</code>.</p>
+
+
+    </div>
+
+</div><h2 id="complications">Complications<a class="headerlink" href="#complications" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="epiclaims.complications.add_complications" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">add_complications</span>
+
+
+<a href="#epiclaims.complications.add_complications" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">add_complications</span><span class="p">(</span><span class="n">cases</span><span class="p">:</span> <span class="n">DataFrame</span><span class="p">,</span> <span class="n">claims</span><span class="p">:</span> <span class="n">DataFrame</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">definitions</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">ComplicationDefinition</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">followup_days</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">30</span><span class="p">,</span> <span class="n">outcomes</span><span class="p">:</span> <span class="n">DataFrame</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">inpatient_escalation</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">mortality</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Convenience wrapper running the three complication mechanisms.</p>
+<p><code>followup_days</code> applies to inpatient escalation and mortality; each
+code-based definition carries its own <code>followup_days</code>. Mortality is
+reported as unavailable (NA, with a warning) when <code>outcomes</code> is <code>None</code>.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="epiclaims.complications.flag_code_complications" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">flag_code_complications</span>
+
+
+<a href="#epiclaims.complications.flag_code_complications" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">flag_code_complications</span><span class="p">(</span><span class="n">cases</span><span class="p">:</span> <span class="n">DataFrame</span><span class="p">,</span> <span class="n">claims</span><span class="p">:</span> <span class="n">DataFrame</span><span class="p">,</span> <span class="n">definitions</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">ComplicationDefinition</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Add one boolean <code>compl_&lt;name&gt;</code> column per code-based complication.</p>
+<p>A case is flagged when the beneficiary has a matching claim in
+<code>(anchor, anchor + followup_days]</code> (or <code>[anchor, ...]</code> when the
+definition sets <code>include_anchor_date=True</code>). Returns a copy.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="epiclaims.complications.flag_inpatient_escalation" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">flag_inpatient_escalation</span>
+
+
+<a href="#epiclaims.complications.flag_inpatient_escalation" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">flag_inpatient_escalation</span><span class="p">(</span><span class="n">cases</span><span class="p">:</span> <span class="n">DataFrame</span><span class="p">,</span> <span class="n">claims</span><span class="p">:</span> <span class="n">DataFrame</span><span class="p">,</span> <span class="n">followup_days</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">inpatient_types</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">INPATIENT</span><span class="p">,))</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Add <code>compl_inpatient_escalation</code>: did a case that was <strong>not</strong> already
+inpatient at its anchor date have an inpatient claim with admission
+(<code>service_date</code>) in <code>(anchor, anchor + followup_days]</code>?</p>
+<p>"Already inpatient" means the case was anchored on an inpatient claim, or
+the beneficiary had any inpatient stay spanning the anchor date
+(admission &lt;= anchor &lt;= discharge). Such cases are <code>False</code> by
+definition: escalation is a <em>transition</em> into inpatient care.</p>
+<p>Any inpatient claim counts, regardless of diagnosis — this is a
+care-setting signal, not code matching. Returns a copy.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="epiclaims.complications.flag_mortality" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">flag_mortality</span>
+
+
+<a href="#epiclaims.complications.flag_mortality" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">flag_mortality</span><span class="p">(</span><span class="n">cases</span><span class="p">:</span> <span class="n">DataFrame</span><span class="p">,</span> <span class="n">outcomes</span><span class="p">:</span> <span class="n">DataFrame</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">followup_days</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Add <code>compl_death</code>: did <code>date_of_death</code> fall in
+<code>[anchor, anchor + followup_days]</code>?</p>
+<p>Death on the anchor date counts. If <code>outcomes</code> is <code>None</code> (no
+denominator/MBSF file supplied), the signal is <strong>unavailable, not an
+error</strong>: <code>compl_death</code> is filled with <code>pd.NA</code> (unknown, never
+<code>False</code>), a <code>UserWarning</code> is emitted, and
+<code>attrs["mortality_available"]</code> is set to <code>False</code>. Returns a copy.</p>
+
+
+    </div>
+
+</div><h2 id="time-series-and-suppression">Time series and suppression<a class="headerlink" href="#time-series-and-suppression" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="epiclaims.timeseries.case_time_series" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">case_time_series</span>
+
+
+<a href="#epiclaims.timeseries.case_time_series" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">case_time_series</span><span class="p">(</span><span class="n">cases</span><span class="p">:</span> <span class="n">DataFrame</span><span class="p">,</span> <span class="n">freq</span><span class="p">:</span> <span class="n">Freq</span> <span class="o">=</span> <span class="s1">'week'</span><span class="p">,</span> <span class="n">by</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">date_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'case_anchor_date'</span><span class="p">,</span> <span class="n">fill_zeros</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">start</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Timestamp</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">end</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Timestamp</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Count cases per time bin, optionally stratified by any columns at once.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>cases</code>
+            </td>
+            <td>
+                  <code><span title="pandas.DataFrame">DataFrame</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Output of :func:<code>epiclaims.build_episodes</code>, optionally enriched with
+comorbidity / complication flags.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>freq</code>
+            </td>
+            <td>
+                  <code><span title="epiclaims.timeseries.Freq">Freq</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>"week"</code> (default; MMWR Sunday–Saturday weeks), <code>"day"</code> or
+<code>"month"</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;week&#39;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>by</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | <span title="typing.Sequence">Sequence</span>[<span title="str">str</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Column name or list of column names to stratify by, combined
+arbitrarily — e.g. <code>["state", "zip", "comorb_elix_diab_cx",
+"compl_death"]</code>. Missing values form their own stratum.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>fill_zeros</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If True (default), every stratum gets a row for every period between
+<code>start</code> and <code>end</code> (zero-count rows included), so plots and
+downstream models see real zeros rather than gaps.</p>
+              </div>
+            </td>
+            <td>
+                  <code>True</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>start</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | <span title="pandas.Timestamp">Timestamp</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Period range for zero-filling; default to the observed range.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>end</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | <span title="pandas.Timestamp">Timestamp</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Period range for zero-filling; default to the observed range.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code>DataFrame</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Columns <code>period_start</code>, (<code>mmwr_year</code>, <code>mmwr_week</code> when weekly),
+the <code>by</code> columns, and <code>count</code> (raw, unsuppressed).</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="epiclaims.timeseries.mmwr_week" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">mmwr_week</span>
+
+
+<a href="#epiclaims.timeseries.mmwr_week" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">mmwr_week</span><span class="p">(</span><span class="n">dates</span><span class="p">:</span> <span class="n">Series</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>MMWR (epidemiological) week for each date.</p>
+<p>MMWR weeks run Sunday–Saturday; week 1 of an MMWR year is the first week
+with at least four days in that calendar year, so a week belongs to the
+year containing its Wednesday.</p>
+<p>Returns columns <code>mmwr_week_start</code> (the Sunday), <code>mmwr_year</code>,
+<code>mmwr_week</code>.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="epiclaims.suppression.apply_cell_suppression" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">apply_cell_suppression</span>
+
+
+<a href="#epiclaims.suppression.apply_cell_suppression" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">apply_cell_suppression</span><span class="p">(</span><span class="n">df</span><span class="p">:</span> <span class="n">DataFrame</span><span class="p">,</span> <span class="n">count_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'count'</span><span class="p">,</span> <span class="n">threshold</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">11</span><span class="p">,</span> <span class="n">placeholder</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">suppress_zero</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Replace counts below <code>threshold</code> with a non-identifying placeholder.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>df</code>
+            </td>
+            <td>
+                  <code><span title="pandas.DataFrame">DataFrame</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Any table of counts, e.g. from :func:<code>epiclaims.case_time_series</code>.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>count_col</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Column holding the counts.</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;count&#39;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>threshold</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Counts <code>&lt; threshold</code> are suppressed. Default 11, matching the common
+CMS DUA convention that no cell of 1–10 may be displayed.</p>
+              </div>
+            </td>
+            <td>
+                  <code>11</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>placeholder</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Replacement text; defaults to <code>"&lt;{threshold}"</code> (e.g. <code>"&lt;11"</code>).</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>suppress_zero</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Zero counts are shown by default (a true zero is not usually treated as
+identifying under the CMS convention); set True to suppress them too.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code>DataFrame</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A copy where <code>count_col</code> is a string column, plus a boolean
+<code>suppressed</code> column. The input is never modified.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code>See the module docstring: this is a baseline control and does not</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code>perform complementary-cell suppression.</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div><h2 id="plotting">Plotting<a class="headerlink" href="#plotting" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="epiclaims.plotting.plot_time_series" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">plot_time_series</span>
+
+
+<a href="#epiclaims.plotting.plot_time_series" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">plot_time_series</span><span class="p">(</span><span class="n">ts</span><span class="p">:</span> <span class="n">DataFrame</span><span class="p">,</span> <span class="n">by</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">count_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'count'</span><span class="p">,</span> <span class="n">ax</span><span class="p">:</span> <span class="n">Axes</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">max_groups</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">12</span><span class="p">,</span> <span class="n">title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Axes</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Line plot of cases per time bin, one line per stratum.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>ts</code>
+            </td>
+            <td>
+                  <code><span title="pandas.DataFrame">DataFrame</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Output of :func:<code>epiclaims.case_time_series</code> (unsuppressed counts).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>by</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | <span title="typing.Sequence">Sequence</span>[<span title="str">str</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Stratification columns to draw as separate lines. Defaults to the
+columns <code>ts</code> was stratified by (<code>ts.attrs["by"]</code>).</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>max_groups</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Guard against unreadable spaghetti plots: raise if there are more
+strata than this. Filter <code>ts</code> first, or raise the limit.</p>
+              </div>
+            </td>
+            <td>
+                  <code>12</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="epiclaims.plotting.plot_prevalence" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">plot_prevalence</span>
+
+
+<a href="#epiclaims.plotting.plot_prevalence" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">plot_prevalence</span><span class="p">(</span><span class="n">cases</span><span class="p">:</span> <span class="n">DataFrame</span><span class="p">,</span> <span class="n">flag_cols</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">prefix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">ax</span><span class="p">:</span> <span class="n">Axes</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">top_n</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="mi">15</span><span class="p">,</span> <span class="n">labels</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Axes</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Horizontal bar chart of the percentage of cases with each flag, ranked.</p>
+<p>Pass <code>flag_cols</code> explicitly, or a <code>prefix</code> such as <code>"comorb_"</code> or
+<code>"compl_"</code> to select columns. Missing values (e.g. mortality when no
+outcomes table was supplied) are excluded from each flag's denominator;
+flags that are entirely missing are dropped.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="epiclaims.plotting.plot_forecast" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">plot_forecast</span>
+
+
+<a href="#epiclaims.plotting.plot_forecast" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">plot_forecast</span><span class="p">(</span><span class="n">series</span><span class="p">:</span> <span class="n">Series</span><span class="p">,</span> <span class="n">forecast</span><span class="p">:</span> <span class="n">DataFrame</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">fitted</span><span class="p">:</span> <span class="n">DataFrame</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">ax</span><span class="p">:</span> <span class="n">Axes</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">label</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'model'</span><span class="p">,</span> <span class="n">title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Axes</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Observed counts with a model's fitted curve and/or forecast interval.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>series</code>
+            </td>
+            <td>
+                  <code><span title="pandas.Series">Series</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Observed count series (<code>epiclaims.models.to_series</code>).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>forecast</code>
+            </td>
+            <td>
+                  <code><span title="pandas.DataFrame">DataFrame</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Output of a fitted model's <code>forecast()</code> (<code>period_start</code>,
+<code>median</code>, <code>lower</code>, <code>upper</code>).</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>fitted</code>
+            </td>
+            <td>
+                  <code><span title="pandas.DataFrame">DataFrame</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Output of <code>fitted()</code> (<code>period_start</code> plus <code>expected</code> or
+<code>fitted</code>, optionally <code>lower</code>/<code>upper</code>).</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div><h2 id="synthetic-data">Synthetic data<a class="headerlink" href="#synthetic-data" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="epiclaims.synthetic.generate_synthetic_data" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">generate_synthetic_data</span>
+
+
+<a href="#epiclaims.synthetic.generate_synthetic_data" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">generate_synthetic_data</span><span class="p">(</span><span class="n">n_beneficiaries</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5000</span><span class="p">,</span> <span class="n">start</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'2021-01-01'</span><span class="p">,</span> <span class="n">end</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'2023-12-31'</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">include_chronic_conditions</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">include_outcomes</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SyntheticData</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Generate a fake Medicare-like cohort as canonical tables.</p>
+<p><strong>The output is synthetic and must never be presented as real data.</strong></p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>n_beneficiaries</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Cohort size.</p>
+              </div>
+            </td>
+            <td>
+                  <code>5000</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>start</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Surveillance period. Background claims also cover the year before
+<code>start</code> so comorbidity lookback windows are populated.</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;2021-01-01&#39;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>end</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Surveillance period. Background claims also cover the year before
+<code>start</code> so comorbidity lookback windows are populated.</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;2021-01-01&#39;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>seed</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Random seed for reproducibility.</p>
+              </div>
+            </td>
+            <td>
+                  <code>0</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>include_chronic_conditions</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Also return a CCW-style chronic-conditions table (one date column per
+condition: first date known present, <code>NaT</code> if never). Column names
+are generic, not real CCW names.</p>
+              </div>
+            </td>
+            <td>
+                  <code>True</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>include_outcomes</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Also return an outcomes table with <code>date_of_death</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>True</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="epiclaims.synthetic.SyntheticData">SyntheticData</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>.claims</code>, <code>.chronic_conditions</code> (or None), <code>.outcomes</code> (or
+None), <code>.beneficiaries</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../../data/safety/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Data safety">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Data safety
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../models/" class="md-footer__link md-footer__link--next" aria-label="Next: Models">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Models
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "content.code.copy", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
