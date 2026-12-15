@@ -4,6 +4,8 @@
 
 📖 **Documentation:** <https://cbull81.github.io/epiclaims/>
 
+📦 **PyPI:** <https://pypi.org/project/epiclaims/>
+
 Claims data — including CMS Medicare Research Identifiable Files (RIFs) — already supports
 standard surveillance: case counts over time at state or county level. `epiclaims` adds the
 granularity standard surveillance doesn't provide:
