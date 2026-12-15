@@ -412,6 +412,12 @@ real RIFs:
 - Weekly counts are small (at most 9 cases per week). CMS warns the data have "very limited
   inferential research value".
 
+## Verification:
+
+- This package was tested during development on real CMS data in a secure computing environment, which cannot be shared due to privacy reasons.
+- Functionality was tested against existing code for extracting case information from CMS files.
+- The developer drew upon professional experience in the healthcare payer consulting industry and current research experience with large claims data sets to orient the direction and goals of the package.
+
 ## Limitations (out of scope for v1)
 
 - **ICD-10-CM only.** No ICD-9-CM, so claims before October 2015 are not supported.
